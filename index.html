@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball Best XI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #07101e;
+    text-align: center;
+    padding: 22px;
+    border-bottom: 2px solid #e6b94c;
+}
+
+header h1 {
+    color: #e6b94c;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.team-info {
+    display: flex;
+    justify-content: space-around;
+    background: #1c2b40;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.team-info h2 {
+    color: #e6b94c;
+}
+
+.pitch {
+    background: repeating-linear-gradient(
+        0deg,
+        #176b43 0px,
+        #176b43 75px,
+        #1d794c 75px,
+        #1d794c 150px
+    );
+    border: 3px solid white;
+    border-radius: 12px;
+    padding: 15px 5px;
+    position: relative;
+}
+
+.pitch::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 2px solid white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pitch::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    border-top: 2px solid white;
+    top: 50%;
+    left: 0;
+}
+
+.player-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    margin: 24px 0;
+    gap: 3px;
+}
+
+.player {
+    width: 85px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.player img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #e6b94c;
+    background: #26364b;
+    transition: 0.3s;
+}
+
+.player:hover img {
+    transform: scale(1.12);
+    border-color: white;
+}
+
+.player h4 {
+    font-size: 12px;
+    color: #ffe18a;
+    margin-top: 5px;
+}
+
+.player p {
+    font-size: 10px;
+}
+
+.details {
+    background: #1c2b40;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.details h2 {
+    color: #e6b94c;
+    margin-bottom: 12px;
+}
+
+.details img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #e6b94c;
+    margin-bottom: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.stat {
+    background: #101827;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.squad {
+    margin-top: 25px;
+}
+
+.squad h2 {
+    color: #e6b94c;
+    margin-bottom: 15px;
+}
+
+.squad-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.card {
+    background: #1c2b40;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e6b94c;
+}
+
+.card h3 {
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media(max-width:500px) {
+    .player {
+        width: 65px;
+    }
+
+    .player img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .player h4 {
+        font-size: 9px;
+    }
+
+    .squad-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚽ eFOOTBALL DREAM TEAM</h1>
+    <p>Ultimate Best XI Squad</p>
+</header>
+
+<div class="container">
+
+<div class="team-info">
+    <div><h2>98</h2><p>Team Strength</p></div>
+    <div><h2>4-3-3</h2><p>Formation</p></div>
+    <div><h2>11</h2><p>Players</p></div>
+</div>
+
+<h2 style="margin-bottom:15px;">STARTING LINEUP</h2>
+
+<div class="pitch">
+    <div class="player-row" id="forwards"></div>
+    <div class="player-row" id="midfielders"></div>
+    <div class="player-row" id="defenders"></div>
+    <div class="player-row" id="goalkeeper"></div>
+</div>
+
+<div class="details">
+    <h2>PLAYER DETAILS</h2>
+
+    <img id="detailImage" src="images/haaland.jpg" alt="Player">
+
+    <h3 id="name">Erling Haaland</h3>
+    <p id="club"></p>
+
+    <div class="stats">
+        <div class="stat">Rating: <b id="rating"></b></div>
+        <div class="stat">Position: <b id="position"></b></div>
+        <div class="stat">Speed: <b id="speed"></b></div>
+        <div class="stat">Shooting: <b id="shooting"></b></div>
+        <div class="stat">Passing: <b id="passing"></b></div>
+        <div class="stat">Physical: <b id="physical"></b></div>
+    </div>
+</div>
+
+<div class="squad">
+    <h2>MY BEST 11 PLAYERS</h2>
+    <div class="squad-list" id="squad"></div>
+</div>
+
+</div>
+
+<footer>
+    eFootball Inspired Dream Team
+</footer>
+
+<script>
+
+const players = [
+
+{
+name:"Kylian Mbappe", pos:"LW", rating:98,
+club:"Real Madrid", speed:99, shooting:96,
+passing:88, physical:85, image:"images/mbappe.jpg"
+},
+
+{
+name:"Erling Haaland", pos:"CF", rating:98,
+club:"Manchester City", speed:96, shooting:99,
+passing:75, physical:94, image:"images/haaland.jpg"
+},
+
+{
+name:"Vinicius Jr", pos:"RW", rating:97,
+club:"Real Madrid", speed:99, shooting:92,
+passing:87, physical:80, image:"images/vini.jpg"
+},
+
+{
+name:"Jude Bellingham", pos:"AMF", rating:97,
+club:"Real Madrid", speed:88, shooting:91,
+passing:93, physical:91, image:"images/bellingham.jpg"
+},
+
+{
+name:"Rodri", pos:"DMF", rating:97,
+club:"Manchester City", speed:75, shooting:83,
+passing:97, physical:91, image:"images/rodri.jpg"
+},
+
+{
+name:"Kevin De Bruyne", pos:"CMF", rating:96,
+club:"Manchester City", speed:78, shooting:90,
+passing:99, physical:82, image:"images/debruyne.jpg"
+},
+
+{
+name:"Theo Hernandez", pos:"LB", rating:95,
+club:"AC Milan", speed:97, shooting:79,
+passing:85, physical:90, image:"images/theo.jpg"
+},
+
+{
+name:"Virgil van Dijk", pos:"CB", rating:97,
+club:"Liverpool", speed:85, shooting:65,
+passing:85, physical:97, image:"images/vandijk.jpg"
+},
+
+{
+name:"William Saliba", pos:"CB", rating:95,
+club:"Arsenal", speed:87, shooting:55,
+passing:82, physical:92, image:"images/saliba.jpg"
+},
+
+{
+name:"Achraf Hakimi", pos:"RB", rating:96,
+club:"PSG", speed:98, shooting:79,
+passing:88, physical:86, image:"images/hakimi.jpg"
+},
+
+{
+name:"Donnarumma", pos:"GK", rating:96,
+club:"Manchester City", speed:70, shooting:40,
+passing:75, physical:93, image:"images/donnarumma.jpg"
+}
+
+];
+
+function createPlayer(player, index) {
+
+return `
+<div class="player" onclick="showDetails(${index})">
+
+    <img src="${player.image}"
+         alt="${player.name}"
+         onerror="this.style.opacity='0.3'">
+
+    <h4>${player.rating} OVR</h4>
+    <p>${player.pos}</p>
+
+</div>
+`;
+
+}
+
+document.getElementById("forwards").innerHTML =
+players.slice(0,3).map(createPlayer).join("");
+
+document.getElementById("midfielders").innerHTML =
+players.slice(3,6).map((p,i)=>createPlayer(p,i+3)).join("");
+
+document.getElementById("defenders").innerHTML =
+players.slice(6,10).map((p,i)=>createPlayer(p,i+6)).join("");
+
+document.getElementById("goalkeeper").innerHTML =
+createPlayer(players[10],10);
+
+document.getElementById("squad").innerHTML =
+players.map((p,i)=>`
+
+<div class="card" onclick="showDetails(${i})">
+
+    <img src="${p.image}" alt="${p.name}"
+         onerror="this.style.opacity='0.3'">
+
+    <h3>${p.name}</h3>
+
+    <p>${p.club}</p>
+
+    <p>${p.pos} | ${p.rating} OVR</p>
+
+</div>
+
+`).join("");
+
+function showDetails(index) {
+
+const p = players[index];
+
+document.getElementById("detailImage").src = p.image;
+document.getElementById("name").innerText = p.name;
+document.getElementById("club").innerText = p.club;
+
+document.getElementById("rating").innerText = p.rating;
+document.getElementById("position").innerText = p.pos;
+document.getElementById("speed").innerText = p.speed;
+document.getElementById("shooting").innerText = p.shooting;
+document.getElementById("passing").innerText = p.passing;
+document.getElementById("physical").innerText = p.physical;
+
+}
+
+showDetails(1);
+
+</script>
+
+</body>
+</html>
